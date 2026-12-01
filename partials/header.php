@@ -32,9 +32,9 @@ $nav_items = [
             <?php if ($user): ?>
                 <a class="avatar" href="perfil.php" title="Abrir perfil"><?= e($header_initials) ?></a>
             <?php elseif ($current_page === 'login.php'): ?>
-                <a class="button" href="cadastro.php">criar conta</a>
+                <a class="button" href="cadastro.php">Criar conta</a>
             <?php else: ?>
-                <a class="button" href="login.php">entrar</a>
+                <a class="button" href="login.php">Entrar</a>
             <?php endif; ?>
         </div>
     </div>

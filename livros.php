@@ -28,7 +28,7 @@ require 'partials/header.php';
             <span aria-hidden="true">⌕</span>
             <input name="q" value="<?= e($query) ?>" placeholder="Buscar por título, autor ou gênero" aria-label="Buscar livros">
             <?php if ($category !== 'Todos'): ?><input type="hidden" name="categoria" value="<?= e($category) ?>"><?php endif; ?>
-            <button class="search-button" type="submit">buscar</button>
+            <button class="search-button" type="submit">Buscar</button>
         </form>
     </section>
 

@@ -121,7 +121,7 @@ function render_error(int $status, string $title, string $message): void {
     $page_title = $title . ' — Bookbox';
     require __DIR__ . '/partials/header.php';
     echo '<main class="container"><section class="hero"><p class="eyebrow">erro ' . $status . '</p><h1>' . e($title) . '</h1><p>' . e($message)
-        . '</p><a class="button" href="index.php" style="margin-top:18px">voltar ao início</a></section></main>';
+        . '</p><a class="button" href="index.php" style="margin-top:18px">Voltar ao início</a></section></main>';
     require __DIR__ . '/partials/footer.php';
     exit;
 }
