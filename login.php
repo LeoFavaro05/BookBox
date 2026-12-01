@@ -3,11 +3,11 @@ require_once 'config.php';
 if (logged_user()) redirect('perfil.php');
 $error = '';
 $redirect_to = $_GET['redirect'] ?? $_POST['redirect'] ?? 'perfil.php';
-if (!is_string($redirect_to) || substr($redirect_to, 0, 1) !== '/' || substr($redirect_to, 0, 2) === '//') $redirect_to = 'perfil.php';
+if (!is_string($redirect_to) || substr($redirect_to, 0, 1) !== '/' || substr($redirect_to, 0, 2) === '//' || preg_match('/[\x00-\x1f\\\\]/', $redirect_to)) $redirect_to = 'perfil.php';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     verify_csrf();
-    $email = strtolower(trim($_POST['email'] ?? ''));
-    $password = $_POST['password'] ?? '';
+    $email = strtolower(trim(post_str('email')));
+    $password = post_str('password');
     $stmt = db()->prepare('SELECT * FROM users WHERE email = ? LIMIT 1');
     $stmt->execute([$email]);
     $user = $stmt->fetch();

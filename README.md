@@ -9,11 +9,15 @@ Use o botão de sol/lua no cabeçalho para alternar entre os temas. A preferênc
 ## Instalação no XAMPP
 
 1. Abra o painel do XAMPP e inicie **Apache** e **MySQL**.
-2. Copie a pasta `Bookbox-PHP` para `C:\xampp\htdocs\`.
+2. Copie a pasta `BookBox` para `C:\xampp\htdocs\`.
 3. Abra no navegador `http://localhost/phpmyadmin`.
 4. Clique em **Importar**, selecione o arquivo `database.sql` desta pasta e execute a importação.
-5. Abra `http://localhost/Bookbox-PHP/`.
+5. Abra `http://localhost/BookBox/`.
 6. Clique em **Criar minha conta** para fazer seu cadastro.
+
+## Requisitos
+
+PHP 8+ com as extensões `pdo_mysql` e `mbstring` (ambas ativas por padrão no XAMPP). Se usar um PHP avulso, sem XAMPP, ative as duas no `php.ini`.
 
 ## Se o MySQL tiver senha
 
@@ -34,4 +38,11 @@ const DB_PASS = 'SUA_SENHA';
 - `perfil.php`: perfil e estante do usuário.
 - `logout.php`: saída da conta.
 
-As capas do catálogo usam imagens remotas do Unsplash, portanto o computador precisa estar conectado à internet para exibi-las. O login e as resenhas funcionam localmente pelo MySQL do XAMPP.
+## Catálogo e capas
+
+O catálogo fica em `books.php` (142 livros, com sinopse e gênero). As capas são edições em português carregadas do Open Library, portanto o computador precisa de internet para exibi-las. Livros sem capa em português (`'cover' => null`) e imagens que não carregarem mostram uma capa gerada com título e autor. Para trocar uma capa, altere o campo `cover` do livro em `books.php`.
+
+## Banco de dados
+
+O login, as resenhas e a estante usam o MySQL do XAMPP. Se o MySQL estiver desligado, o site exibe uma página de aviso em vez de erro técnico.
+

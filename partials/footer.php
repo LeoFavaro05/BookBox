@@ -1,1 +1,1 @@
-<footer class="container" style="padding:45px 0;color:#766b67;font-size:11px"><strong class="font-serif" style="font-size:20px;color:#f4f1ed">Bookbox<span style="color:#ff5a54">.</span></strong><span style="float:right">feito para quem lê devagar.</span></footer></body></html>
+<footer class="container" style="padding:45px 0;color:#766b67;font-size:11px"><strong class="font-serif" style="font-size:20px;color:var(--cream)">Bookbox<span style="color:#ff5a54">.</span></strong><span style="float:right">feito para quem lê devagar.</span></footer></body></html>
